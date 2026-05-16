@@ -1,0 +1,9 @@
+{
+  "name": "rtsie_lite_12m_balance",
+  "in_channels": 3,
+  "out_channels": 3,
+  "stem_dim": 40,
+  "stage_dims": [40, 56, 72],
+  "block_counts": [2, 2, 4, 2, 2],
+  "residual_mode": "add"
+}

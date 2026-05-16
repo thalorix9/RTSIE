@@ -1,0 +1,7 @@
+{
+  "dataset_root": "../Dataset",
+  "index_path": "artifacts/indices/index.json",
+  "image_mode": "RGB",
+  "normalization_mode": "zero_one",
+  "patch_size": 384
+}

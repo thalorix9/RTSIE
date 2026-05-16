@@ -1,0 +1,10 @@
+{
+  "name": "rtsie_fast_ms",
+  "in_channels": 3,
+  "out_channels": 3,
+  "stem_dim": 16,
+  "stage_dims": [16, 24, 32],
+  "block_counts": [1, 1, 1, 1, 1],
+  "block_type": "fast",
+  "residual_mode": "add"
+}

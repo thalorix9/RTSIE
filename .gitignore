@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+**/.venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local data and generated outputs
+Dataset/
+artifacts/
+MISR/outputs/
+SISR/artifacts/
+SISR/outputs/
+sisr_portable_release/outputs/
+sisr_portable_release/test_data/
+
+# Manuscript and report working assets kept outside the code repository
+综合/
+
+# Large training/export artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.trt
+!sisr_portable_release/model/*.onnx
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*

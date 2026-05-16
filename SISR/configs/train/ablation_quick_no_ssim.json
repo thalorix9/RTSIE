@@ -1,0 +1,51 @@
+{
+  "high_quality_top_fraction": 0.4,
+  "high_quality_min_components": 1,
+  "phases": [
+    {
+      "name": "stage_a_l1_quick",
+      "epochs": 1,
+      "dataset_scope": "high_quality",
+      "patch_size": 256,
+      "val_patch_size": 256,
+      "batch_size": 16,
+      "sampler_mode": "uniform",
+      "sampler_strength": 0.0,
+      "loss": {
+        "l1_weight": 1.0,
+        "ssim_weight": 0.0,
+        "gradient_weight": 0.0
+      }
+    },
+    {
+      "name": "stage_b_l1_grad_quick",
+      "epochs": 1,
+      "dataset_scope": "high_quality",
+      "patch_size": 256,
+      "val_patch_size": 256,
+      "batch_size": 16,
+      "sampler_mode": "mild",
+      "sampler_strength": 0.35,
+      "loss": {
+        "l1_weight": 1.0,
+        "ssim_weight": 0.0,
+        "gradient_weight": 0.02
+      }
+    },
+    {
+      "name": "stage_c_l1_grad_quick",
+      "epochs": 2,
+      "dataset_scope": "full",
+      "patch_size": 384,
+      "val_patch_size": 384,
+      "batch_size": 8,
+      "sampler_mode": "mild",
+      "sampler_strength": 0.35,
+      "loss": {
+        "l1_weight": 1.0,
+        "ssim_weight": 0.0,
+        "gradient_weight": 0.02
+      }
+    }
+  ]
+}

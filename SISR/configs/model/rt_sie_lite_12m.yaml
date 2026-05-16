@@ -1,0 +1,9 @@
+{
+  "name": "rtsie_lite_12m",
+  "in_channels": 3,
+  "out_channels": 3,
+  "stem_dim": 32,
+  "stage_dims": [32, 48, 64],
+  "block_counts": [2, 2, 4, 2, 2],
+  "residual_mode": "add"
+}

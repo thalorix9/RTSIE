@@ -1,0 +1,11 @@
+{
+  "optimizer": "adamw",
+  "lr": 0.0002,
+  "weight_decay": 0.0001,
+  "batch_size": 4,
+  "num_epochs": 5,
+  "num_workers": 0,
+  "amp": true,
+  "seed": 42
+}
+

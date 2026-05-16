@@ -1,0 +1,6 @@
+{
+  "scheduler": "cosine",
+  "t_max": 5,
+  "eta_min": 1e-06
+}
+

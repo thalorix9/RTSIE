@@ -1,0 +1,6 @@
+{
+  "tile_size": 1024,
+  "overlap": 128,
+  "merge_weight_mode": "hann"
+}
+

@@ -1,0 +1,6 @@
+{
+  "l1_weight": 1.0,
+  "ssim_weight": 0.2,
+  "gradient_weight": 0.05
+}
+

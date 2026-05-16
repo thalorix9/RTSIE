@@ -1,0 +1,4 @@
+numpy
+Pillow
+onnxruntime-gpu[cuda,cudnn]
+tkinterdnd2
