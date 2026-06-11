@@ -1,32 +1,14 @@
-# Pathology Image Restoration Workspace
+# RTSIE 病理图像实时增强项目
 
-本仓库整理自 `D:\G` 工作区，面向病理多焦层图像的伪真值构建、单图实时增强模型训练与 ONNX 推理部署。
+本仓库是毕业设计项目的代码交付版，面向病理多焦层图像的伪真值构建、单图实时增强模型训练，以及 ONNX 便携推理部署。
 
-## 项目主线
+项目由三部分组成：
 
-- `MISR`：多焦层图像预处理、配准、清晰度评价、融合与伪真值生成。
-- `SISR`：基于伪真值的单图增强/恢复模型训练、评估、推理、导出与部署。
-- `sisr_portable_release`：可独立运行的 ONNX 推理发布包代码与轻量模型文件。
+- `MISR/`：多焦层图像配准、清晰度评价、置信度引导融合和伪真值生成。
+- `SISR/`：基于伪真值监督的单图实时增强模型训练、评估、推理和导出。
+- `Release_pack/`：面向普通电脑使用的独立 ONNX 推理包，包含命令行和图形界面。
 
-完整的本地工作区说明见 [项目说明.md](项目说明.md)。
-
-## 仓库目录
-
-```text
-MISR/                    多焦图像融合与伪真值生成代码
-SISR/                    单图增强模型训练、验证、推理与部署代码
-sisr_portable_release/   独立推理发布包代码
-项目说明.md              本地工作区结构、清理记录和维护建议
-```
-
-以下内容体积较大或可再生成，默认不上传 GitHub：
-
-- `Dataset/`：原始多焦层数据和伪真值数据。
-- `artifacts/`：训练权重、实验报告、导出模型和图表素材。
-- `综合/`：论文报告材料和大尺寸图表。
-- `.venv/`、`**/.venv/`：虚拟环境。
-- `MISR/outputs/`、`sisr_portable_release/outputs/`：运行输出。
-- `sisr_portable_release/test_data/`：大体积测试样例。
+完整实现说明、运行流程、数据组织和归档方式见 [项目说明.md](项目说明.md)。
 
 ## 快速开始
 
@@ -38,43 +20,50 @@ python -m venv .venv
 pip install -r SISR\requirements.txt
 ```
 
-构建数据索引：
+构建训练索引并校验数据：
 
 ```powershell
 python SISR\scripts\build_index.py --dataset-root .\Dataset --output artifacts\indices\index.json
-```
-
-校验数据集：
-
-```powershell
 python SISR\scripts\check_dataset.py --dataset-root .\Dataset --report artifacts\reports\validation.json
 ```
 
-三阶段课程学习训练：
+运行当前推荐的三阶段训练：
 
 ```powershell
-python SISR\scripts\train_curriculum.py --model-config SISR\configs\model\rtsie_quality_15ms.yaml --curriculum-config SISR\configs\train\three_stage_curriculum_quality_15ms.json --dataset-name MultiLayerImages-1 --validation-report artifacts\reports\validation.json --index artifacts\indices\index.json --split artifacts\indices\split_valid_ml1.json --history-out artifacts\reports\quality_15ms_history.json
+python SISR\scripts\train_curriculum.py `
+  --model-config SISR\configs\model\rtsie_quality_15ms.yaml `
+  --curriculum-config SISR\configs\train\three_stage_curriculum_quality_15ms.json `
+  --dataset-name MultiLayerImages-1 `
+  --validation-report artifacts\reports\validation.json `
+  --index artifacts\indices\index.json `
+  --split artifacts\indices\split_valid_ml1.json `
+  --history-out artifacts\reports\quality_15ms_history.json
 ```
 
 ## 便携推理包
 
-进入 `sisr_portable_release` 后可运行：
+进入 `Release_pack` 后可安装环境并启动界面：
 
 ```bat
 setup_env.bat
 run_gui.bat
-run_infer.bat test_data outputs
 ```
 
-GPU 推理示例：
+命令行推理示例：
 
 ```bat
-setup_env_gpu.bat
+run_infer.bat test_data outputs
 run_infer.bat test_data outputs gpu 8
 ```
 
-## 维护建议
+## 数据说明
 
-- 源码、配置和说明文档适合放入 Git。
-- 数据集、训练 checkpoint、实验报告和论文图表建议使用外部数据盘、压缩归档、Release 附件或模型仓库管理。
-- 如果需要复现实验，请先恢复 `Dataset/` 和 `artifacts/indices/` 等本地数据资产。
+大体积实验数据不放入 GitHub 仓库，包括：
+
+- `Dataset/`：原始多焦层图像、ML 输入图和伪真值 GT。
+- `artifacts/`：训练历史、评估报告、实验归档、导出模型和图表素材。
+- `paper_m/`：论文正文草稿、章节图表和汇报素材。
+- `Release_pack/test_data/`：便携推理包的展示样例数据。
+- `.venv/`、`Release_pack/.venv/`、`outputs/`、`__pycache__/`：可重新生成的本地环境或缓存。
+
+项目结束后，实验数据已按目录分卷压缩保存；GitHub 仓库只保留源码、配置、轻量模型和说明文档。
